@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
-import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
+import { ArrowUpRight, PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { NAV_ITEMS, type NavItem } from '@/components/navigation/navConfig'
+import { GitHubLink, ORGANON_GITHUB_URL } from '@/components/ui/GitHubLink'
 import { cn } from '@/utils/cn'
 
 interface SidebarProps {
@@ -177,25 +178,33 @@ export function Sidebar({
 
         <div className="border-t border-zinc-800/80 p-2.5">
           {compact ? (
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              aria-label="Expand sidebar"
-              title="Expand sidebar"
-              className="flex w-full items-center justify-center rounded-md py-1.5 text-zinc-500 transition hover:bg-zinc-800/70 hover:text-zinc-200"
-            >
-              <PanelLeftOpen className="h-4 w-4" />
-            </button>
+            <div className="space-y-1">
+              <GitHubLink variant="icon" />
+              <button
+                type="button"
+                onClick={onToggleCollapse}
+                aria-label="Expand sidebar"
+                title="Expand sidebar"
+                className="flex w-full items-center justify-center rounded-md py-1.5 text-zinc-500 transition hover:bg-zinc-800/70 hover:text-zinc-200"
+              >
+                <PanelLeftOpen className="h-4 w-4" />
+              </button>
+            </div>
           ) : (
-            <div className="rounded-md border border-zinc-800/80 bg-zinc-950/70 px-2.5 py-2 font-mono text-[11px] text-zinc-500">
-              <div className="flex items-center justify-between text-zinc-400">
-                <span>Core Spec</span>
-                <span className="text-emerald-400">0.1.0</span>
+            <a
+              href={ORGANON_GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block rounded-md border border-zinc-800/80 bg-zinc-950/70 px-2.5 py-2 font-mono text-[11px] text-zinc-500 transition hover:border-emerald-500/40 hover:bg-zinc-900/90"
+            >
+              <div className="flex items-center justify-between text-zinc-300 group-hover:text-emerald-300">
+                <span>midhun7ui/ORGANON</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-emerald-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
               <p className="mt-0.5 truncate text-[10px]">
-                Python 3.11+ · Fail-Closed RAG
+                Python 3.11+ · v0.1.0 · MIT
               </p>
-            </div>
+            </a>
           )}
         </div>
       </div>

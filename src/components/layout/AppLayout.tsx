@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { ChevronRight, Menu, Moon, Search, Sun } from 'lucide-react'
 import { Sidebar } from '@/components/layout/Sidebar'
 import { NAV_ITEMS } from '@/components/navigation/navConfig'
+import { GitHubLink } from '@/components/ui/GitHubLink'
 import { useTheme } from '@/hooks/useTheme'
 
 interface AppLayoutProps {
@@ -69,6 +70,8 @@ export function AppLayout({ children, onOpenSearch }: AppLayoutProps) {
                 Ctrl K
               </kbd>
             </button>
+
+            <GitHubLink variant="header" />
 
             <button
               type="button"

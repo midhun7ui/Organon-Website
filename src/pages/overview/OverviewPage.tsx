@@ -15,6 +15,7 @@ import {
 import { ArchitectureFlow } from '@/components/diagrams/ArchitectureFlow'
 import { Badge } from '@/components/ui/Badge'
 import { Card, CardHeader } from '@/components/ui/Card'
+import { GitHubLink } from '@/components/ui/GitHubLink'
 import { AUDIT_FINDINGS } from '@/data/audit'
 import { TEST_SUITE_RECORDS } from '@/data/evaluation'
 import { CORE_MODULES } from '@/data/modules'
@@ -88,6 +89,15 @@ export function OverviewPage() {
               LLM generation/SSE streaming, fail-closed security, and observability behind 16
               registry-backed interfaces.
             </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <GitHubLink variant="hero" />
+              <Link
+                to="/architecture"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 px-3.5 py-2 text-xs font-medium text-zinc-300 transition hover:border-zinc-700 hover:text-zinc-100"
+              >
+                Explore Architecture <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
           </div>
 
           <div className="w-full rounded-lg border border-zinc-800 bg-zinc-950/90 p-4 font-mono text-[11px] sm:w-auto sm:min-w-[260px]">
